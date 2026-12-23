@@ -1,0 +1,72 @@
+main { isolation: isolate }
+main:not(.terminal)::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(#03040aca, #03040a90), url('/stars.webp') center / cover;
+}
+h2 { font-size: clamp(44px, 5.3vw, 95px) }
+h3 { font-size: clamp(36px, 3.65vw, 68px) }
+#projects, #about { padding-block: clamp(110px, 9vw, 165px) 0 }
+.contact-head, .profiles, .addresses {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.bio {
+  display: grid; align-items: center; grid-template-columns: 1.4fr 1fr;
+  gap: 5vw; margin-top: clamp(38px, 4.6vw, 78px);
+}
+.bio p { margin-top: 1em }
+.stack { margin: 1.8em 0; white-space: pre-wrap; color: #dbd5fb; font: clamp(13px, 1.07vw, 18px)/1.6 var(--mono) }
+.bio { grid-template-columns: .92fr 1.08fr; margin: 0; padding-block: 6.2vw; border-block: 1px solid var(--rule) }
+.interactive-layer { display: contents }
+.terminal-layer { position: fixed; inset: 0; z-index: 100; background: #05060b }
+body:has(.terminal-layer) { overflow: hidden }
+.terminal {
+  font: clamp(15px,1.2vw,20px)/1.6 var(--mono); background: #05060b; color: #eaeaf6;
+  display: grid; grid-template-rows: auto minmax(0,1fr) auto; height: 100dvh;
+}
+.terminal-bar {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  background: #ffffff08; height: 2.85em; border-bottom: 1px solid var(--rule); font-size: .89em;
+}
+.traffic {
+  position: absolute; left: 3px; display: flex; align-items: center;
+}
+.terminal-close {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+}
+.terminal-close span, .traffic i {
+  display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%;
+}
+.terminal-close span { background: #ff6058; color: #540a08 }
+.terminal-close svg { width: 11px; height: 11px; stroke-width: 3; opacity: 0; transition: opacity .15s }
+.terminal-close:is(:hover,:focus-visible,:active) svg { opacity: 1 }
+@media (hover: none) { .terminal-close svg { opacity: 1 } }
+.traffic i { background: #41d052; margin-left: 8px; pointer-events: none }
+.traffic .minimize { background: #85858b; margin-left: -6.5px }
+.screen { padding: 1.35em 1.5em; overflow: auto; overflow-wrap: anywhere; scrollbar-width: thin }
+.terminal b, .reply a, .reply button, .interests svg { color: var(--accent) }
+.terminal a:hover, .terminal button:hover { text-decoration: underline }
+.entry { margin-bottom: 1em }
+.reply { margin-top: .6em }
+.suggestions, .terminal-links { display: flex; gap: .65em 1em; flex-wrap: wrap }
+.interests { list-style: none; padding: 0 .25em; display: grid; gap: .65em; margin-block: 1em }
+.interests li { display: flex; gap: 1em; align-items: center }
+.interests svg { width: 1.5em; height: 1.5em }
+.interests button { display: flex; align-items: center; gap: inherit; text-align: left; color: inherit }
+.interests button:hover { color: var(--accent); text-decoration: none }
+.sketch { width: 15em; max-width: 96%; height: auto; color: var(--accent); margin-block: 1em }
+.trace { stroke-dasharray: 1; stroke: white; animation: draw 1.45s ease-in-out }
+.level { transform-origin: center; animation: wave .55s alternate 6 }
+@keyframes draw { from { stroke-dashoffset: 1 } }
+.terminal form { display: flex; gap: .62em }
+.terminal input { color: white; flex: 1; min-width: 0; outline: none; caret-color: var(--accent) }
+.terminal input::placeholder { color: #9797ae }
+.terminal form:focus-within b { text-shadow: 0 0 12px #ad88ff }
+dialog { border: none; padding: 0; width: min(94%, 760px); background: transparent; max-width: none }
+dialog::backdrop { background: #03040ab5; backdrop-filter: blur(8px) }
+footer { padding: 5vw 0 3vw }
+.addresses { justify-content: start; flex-wrap: wrap; font-size: var(--copy); margin: 1.3em 0 2em; gap: .55em; color: var(--muted) }
+.copy { color: var(--accent); font: .72em var(--mono); padding: .32em .5em; border-radius: 6px; border: 1px solid #aaaaaa65; margin-right: 1.3em }
+.profiles { justify-content: start; gap: 2em; font-size: clamp(15px,1.35vw,22px) }
+.profiles a { display: flex; align-items: center; gap: .25em }
+.profiles .circle { margin-left: auto }
+footer a:not(.primary):hover, .copy:hover { color: var(--accent); text-decoration: underline }

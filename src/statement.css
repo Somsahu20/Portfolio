@@ -1,0 +1,109 @@
+/* Sticky positioning gives the timeline a stable viewport without a JS scroll lock. */
+.manifesto { position: relative }
+.story-stage {
+  --ink: #f6f5ff;
+  --highlight: var(--accent);
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  padding: 12svh 0;
+  color: var(--ink);
+}
+.statement {
+  color: inherit;
+  width: 100%;
+  font-size: min(6.8vw, 11.2svh, 132px);
+  line-height: 1.09;
+  font-weight: 680;
+  letter-spacing: -.052em;
+}
+.story-line {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: .22em;
+  flex-wrap: wrap;
+}
+.story-phrase {
+  display: inline-flex;
+  white-space: pre;
+  clip-path: inset(-.03em -.08em -.025em);
+}
+.story-letter { position: relative; display: inline-block }
+.story-line:nth-of-type(3) .story-phrase:first-child,
+.story-line:nth-of-type(6) .story-phrase:last-child { color: var(--highlight) }
+.story-mark, .story-letter::after {
+  background: var(--highlight);
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 61% 64%, 50% 100%, 39% 64%, 0 50%, 39% 36%);
+}
+.story-mark { width: .72em; height: .72em }
+.story-icon, .story-wipe { display: none }
+@media (max-aspect-ratio: 4/5) {
+  .statement { font-size: min(9.2vw, 8.1svh) }
+  .story-line { width: 94%; margin-inline: auto }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .manifesto { height: 440svh }
+  .story-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 0;
+  }
+  .story-stage.light {
+    background: var(--accent);
+    --ink: var(--background);
+    --highlight: #362058;
+  }
+  .story-wipe {
+    display: block;
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    clip-path: circle(0%);
+    background: var(--accent);
+  }
+  .story-wipe:last-child { background: var(--background) }
+  .story-icon {
+    position: absolute;
+    display: block;
+    width: min(8vw, 10svh);
+    height: auto;
+    color: var(--highlight);
+    stroke-width: 1.5;
+    pointer-events: none;
+  }
+  .story-icon:nth-of-type(odd) { left: 9%; top: 12% }
+  .story-icon:nth-of-type(even) { right: 9%; bottom: 12% }
+  .story-letter[data-shape] { animation: hide-letter .54s step-end }
+  .story-letter[data-shape]::after {
+    content: '';
+    position: absolute;
+    width: 95%;
+    aspect-ratio: 1;
+    top: 55%;
+    left: 50%;
+    translate: -50% -50%;
+    animation: swap-shape .54s ease-in-out both;
+  }
+  .story-letter[data-shape="diamond"]::after { clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%) }
+  .story-letter[data-shape="moon"]::after {
+    clip-path: circle(49%);
+    mask: radial-gradient(circle at 70% 27%, transparent 38%, black 40%);
+  }
+  .story-letter[data-shape="cross"]::after {
+    clip-path: polygon(32% 0,68% 0,68% 32%,100% 32%,100% 68%,68% 68%,68% 100%,32% 100%,32% 68%,0 68%,0 32%,32% 32%);
+  }
+  .story-letter[data-shape="burst"]::after {
+    clip-path: polygon(50% 0,61% 26%,85% 15%,74% 39%,100% 50%,74% 61%,85% 85%,61% 74%,50% 100%,39% 74%,15% 85%,26% 61%,0 50%,26% 39%,15% 15%,39% 26%);
+  }
+}
+@keyframes hide-letter { 0% { color: transparent } 95% { color: inherit } }
+@keyframes swap-shape {
+  0% { scale: .55; rotate: -35deg }
+  24% { scale: 1.05 }
+  76% { scale: 1; opacity: 1 }
+  100% { scale: .55; rotate: 65deg; opacity: 0 }
+}

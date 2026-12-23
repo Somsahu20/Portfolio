@@ -1,0 +1,47 @@
+@property --glow-radius {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+/* Leave the project rows and their dialogs to the project styles. */
+:where(button:enabled:not(.terminal-close), a.pill, .circle):where(:not(#projects *)) {
+  position: relative;
+  isolation: isolate;
+  --glow-fill: var(--accent);
+  --glow-ink: var(--background);
+}
+:is(.primary, .menu-button) {
+  --glow-fill: var(--background);
+  --glow-ink: var(--accent);
+}
+
+:is(button:enabled:not(.terminal-close), a.pill, .circle):where(:not(#projects *))::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle farthest-corner at var(--glow-x, 50%) var(--glow-y, 50%),
+    var(--glow-fill) calc(var(--glow-radius) - 2%),
+    transparent var(--glow-radius));
+  transition: --glow-radius .45s cubic-bezier(.815,.005,.17,.995);
+}
+
+:is(.reply, .choices) button, .play-track { border-radius: .35em }
+
+@media (hover: hover) {
+  :is(button:enabled:not(.terminal-close), a.pill, .circle):where(:not(#projects *)):hover,
+  .hints a:hover .circle { color: var(--glow-ink); text-shadow: 0 0 4px var(--glow-fill) }
+  :is(button:enabled:not(.terminal-close), a.pill, .circle):where(:not(#projects *)):hover::before,
+  .hints a:hover .circle::before { --glow-radius: 103% }
+}
+
+:is(button:enabled:not(.terminal-close), a.pill, .circle):where(:not(#projects *)):is(:focus-visible, :active),
+.hints a:is(:focus-visible, :active) .circle {
+  color: var(--glow-ink);
+  text-shadow: 0 0 4px var(--glow-fill);
+}
+:is(button:enabled:not(.terminal-close), a.pill, .circle):where(:not(#projects *)):is(:focus-visible, :active)::before,
+.hints a:is(:focus-visible, :active) .circle::before { --glow-radius: 103% }
