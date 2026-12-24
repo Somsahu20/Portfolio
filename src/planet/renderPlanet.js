@@ -34,7 +34,7 @@ export function renderPlanet(canvas, signal) {
   const camera = new OrthographicCamera(-1, 1, 1, -1, 0, 2)
   const scene = new Scene()
   const uniforms = {
-    longitude: { value: 0 }, tilt: { value: .35 }, opening: { value: .205 },
+    longitude: { value: 0 }, axialSpin: { value: 0 }, tilt: { value: .35 }, opening: { value: .205 },
     aspect: { value: 1 }, diameter: { value: 400 },
     travel: { value: 0 }, gaze: { value: 0 },
   }
@@ -76,10 +76,11 @@ export function renderPlanet(canvas, signal) {
     renderer.dispose()
   }, { once: true })
 
-  return (turn, tilt, travel, x, y) => {
+  return (turn, tilt, travel, x, y, axialTurn = 0) => {
     uniforms.travel.value = travel
     uniforms.gaze.value = x
     uniforms.longitude.value = Math.PI * 2 * turn
+    uniforms.axialSpin.value = Math.PI * 2 * axialTurn
     uniforms.tilt.value = .35 + tilt
     uniforms.opening.value = .205 + travel * .13 + y * .035
     draw()

@@ -38,13 +38,13 @@ export default function Planet({ onReady, preview = false }) {
     const media = gsap.matchMedia()
     media.add({ motion: '(prefers-reduced-motion: no-preference)', reduced: '(prefers-reduced-motion: reduce)' }, ctx => {
       // Each input owns its own value. Scrolling never overwrites a manual turn.
-      const view = { x: 0, y: 0, scroll: 0, degrees: 0, entry: 0 }
+      const view = { x: 0, y: 0, scroll: 0, degrees: 0, entry: 0, axialTurn: 0 }
       function paint() {
         const { x, y, scroll, degrees, entry } = view
         const spin = degrees / 360
         rotate(spin + .034*x + .15*scroll - .04*entry,
           .073*Math.sin(spin*2*Math.PI) - .058*y - .33*scroll,
-          scroll, x, y)
+          scroll, x, y, view.axialTurn)
       }
       if (ctx.conditions.reduced) {
         turn.current = degrees => { view.degrees = degrees; paint() }
@@ -72,13 +72,22 @@ export default function Planet({ onReady, preview = false }) {
       function reset(e) {
         if (e.type === 'pointerleave' || e.pointerType !== 'mouse') look(0, 0)
       }
+      // Loop only the surface so a full turn never resets the moon or rings.
+      const rotation = gsap.to(view, {
+        axialTurn: 1, duration: 48, ease: 'none', repeat: -1, paused: true, onUpdate: paint,
+      })
+      const visibility = new IntersectionObserver(([entry]) => {
+        rotation.paused(!entry.isIntersecting)
+      })
+      visibility.observe(planet)
+
       const home = planet.closest('#home')
       gsap.fromTo(view, { entry: 1 }, { entry: 0, duration: 3.6, ease: 'power2.out', onUpdate: paint })
       gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
         trigger: home, start: 'top top', end: 'bottom top', scrub: .62,
       } })
         .to(view, { scroll: 1, onUpdate: paint }, 0)
-        .to(planet, { scale: 1.36, yPercent: 38 }, 0)
+        .to(planet, { scale: 1.36, yPercent: 12 }, 0)
         .to('.sky', { yPercent: 13, scale: 1.09 }, 0)
         .to('.hints', { opacity: 0, duration: .1 }, 0)
       const resize = () => look(0, 0)
@@ -88,6 +97,7 @@ export default function Planet({ onReady, preview = false }) {
       home.addEventListener('pointerup', reset)
       home.addEventListener('pointercancel', reset)
       return () => {
+        visibility.disconnect()
         window.removeEventListener('resize', resize)
         home.removeEventListener('pointermove', follow)
         home.removeEventListener('pointerleave', reset)

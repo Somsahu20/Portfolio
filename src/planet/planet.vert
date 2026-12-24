@@ -1,10 +1,10 @@
-uniform float longitude, tilt, opening, travel, gaze, aspect, diameter;
+uniform float longitude, axialSpin, tilt, opening, travel, gaze, aspect, diameter;
 varying vec4 ink;
 varying float shape;
 
 void main() {
   float radius = position.z;
-  float phase = position.x + longitude;
+  float phase = position.x + longitude + axialSpin;
   float latitude = position.y;
   float size;
   vec2 xy;
