@@ -49,7 +49,7 @@ export const jobs = [
 
 export const education = {
   university: 'J. C. Bose University of Science and Technology, YMCA, Faridabad',
-  grade: 'CGPA 8.03',
+  grade: 'CGPA 8.04',
 }
 
 export const certification = {
